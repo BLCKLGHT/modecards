@@ -44,16 +44,6 @@ export default function AuthPage() {
         )}
         {message && <p role="status" className="status">{message}</p>}
       </section>
-      <style jsx>{`
-        .back-link { display: inline-grid; place-items: center; min-height: 44px; color: var(--muted); font-weight: 680; }
-        .auth-card { margin-top: 8vh; padding: clamp(22px, 6vw, 42px); }
-        h1 { margin: 18px 0 12px; font-size: clamp(2.2rem, 9vw, 4rem); line-height: .98; letter-spacing: -.055em; }
-        .auth-card > p:not(.eyebrow):not(.status) { color: var(--muted); line-height: 1.55; }
-        form { display: grid; gap: 14px; margin-top: 28px; }
-        .demo-note { display: grid; gap: 6px; margin-top: 26px; padding: 16px; background: var(--background); border-radius: 13px; }
-        .demo-note span, .status { color: var(--muted); line-height: 1.45; }
-        .actions { display: flex; gap: 10px; margin-top: 26px; }
-      `}</style>
     </main>
   );
 }

@@ -117,36 +117,13 @@ export function AnalyticsScreen() {
         </section>
       </main>
       <BottomNav />
-      <style jsx>{`
-        .analytics-header { display: flex; justify-content: space-between; align-items: end; gap: 20px; }
-        .range-picker { display: flex; gap: 3px; padding: 4px; border: 1px solid var(--border); border-radius: 13px; background: white; }
-        .range-picker button { min-height: 40px; padding: 0 12px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-size: .78rem; font-weight: 700; text-transform: capitalize; }
-        .range-picker button[aria-pressed="true"] { background: var(--text); color: white; }
-        .metric-grid, .integrity-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 28px; }
-        .integrity-grid { grid-template-columns: repeat(4, 1fr); margin-top: 9px; }
-        .insight { margin: 20px 0 0; padding: 16px 18px; border-left: 4px solid #55BE91; background: white; line-height: 1.5; }
-        .charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
-        .mode-rates { margin-top: 12px; padding: 20px; }
-        .mode-rates h2 { margin: 0 0 12px; font-size: 1rem; }
-        .mode-rates > div { display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--border); }
-        .mode-rates span { display: flex; align-items: center; gap: 8px; }
-        .mode-rates i { width: 8px; height: 8px; border-radius: 50%; }
-        @media (max-width: 720px) {
-          .analytics-header { display: grid; }
-          .range-picker { width: 100%; }
-          .range-picker button { flex: 1; padding: 0 5px; }
-          .metric-grid { grid-template-columns: repeat(2, 1fr); }
-          .integrity-grid { grid-template-columns: repeat(2, 1fr); }
-          .charts { grid-template-columns: 1fr; }
-        }
-      `}</style>
     </>
   );
 }
 
 function Metric({ label, value }: { label: string; value: string }) {
-  return <article className="metric surface"><strong>{value}</strong><span>{label}</span><style jsx>{`.metric { min-height: 92px; padding: 16px; display: grid; align-content: space-between; gap: 10px; }.metric strong { font-size: 1.55rem; }.metric span { color: var(--muted); font-size: .76rem; line-height: 1.25; }`}</style></article>;
+  return <article className="metric surface"><strong>{value}</strong><span>{label}</span></article>;
 }
 function ChartCard({ title, children }: { title: string; children: React.ReactNode }) {
-  return <article className="chart-card surface"><h2>{title}</h2>{children}<style jsx>{`.chart-card { min-width: 0; padding: 18px 10px 10px; }.chart-card h2 { margin: 0 8px 12px; font-size: .92rem; }`}</style></article>;
+  return <article className="chart-card surface"><h2>{title}</h2>{children}</article>;
 }

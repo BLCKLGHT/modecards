@@ -113,34 +113,6 @@ export function HistoryScreen() {
           </section>
         </div>
       )}
-      <style jsx>{`
-        .filters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 30px 0 18px; }
-        .filters label { display: grid; gap: 6px; }
-        .filters span { color: var(--muted); font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
-        .filters select { min-width: 0; min-height: 46px; padding: 0 8px; border: 1px solid var(--border); border-radius: 11px; background: white; font-size: .83rem; }
-        .history-list { display: grid; gap: 9px; }
-        .history-row { width: 100%; display: grid; grid-template-columns: 5px 1fr auto; gap: 14px; align-items: center; min-height: 106px; padding: 14px; text-align: left; }
-        .history-row:hover { border-color: #c8c8c4; }
-        .row-marker { align-self: stretch; border-radius: 5px; }
-        .row-main { min-width: 0; display: grid; gap: 4px; }
-        .row-main strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .row-main > span:last-child, .row-meta, .row-time span { color: var(--muted); font-size: .76rem; }
-        .row-time { display: grid; justify-items: end; gap: 3px; }
-        .row-time strong { font-size: 1.05rem; }
-        .details { display: grid; gap: 22px; }
-        .detail-header { display: flex; justify-content: space-between; gap: 14px; }
-        .detail-header h2 { margin: 10px 0 0; font-size: 2rem; line-height: 1; letter-spacing: -.04em; }
-        dl { display: grid; gap: 0; margin: 0; }
-        dl div { display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding: 13px 0; border-top: 1px solid var(--border); }
-        dt { color: var(--muted); font-size: .78rem; }
-        dd { margin: 0; line-height: 1.4; }
-        .thoughts { border-top: 1px solid var(--border); }
-        .thoughts h3 { margin: 20px 0 10px; }
-        .thoughts article { padding: 10px 0; border-bottom: 1px solid var(--border); }
-        .thoughts article p { margin: 0 0 4px; }
-        .thoughts article div { display: flex; justify-content: flex-end; }
-        @media (max-width: 440px) { .filters { grid-template-columns: 1fr; } .filters label { grid-template-columns: 72px 1fr; align-items: center; } }
-      `}</style>
     </>
   );
 }

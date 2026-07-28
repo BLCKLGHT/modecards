@@ -33,16 +33,6 @@ export default function OnboardingPage() {
           {index === 2 ? "Choose a mode" : "Continue"}
         </button>
       </div>
-      <style jsx>{`
-        .onboarding { min-height: 100dvh; max-width: 700px; margin: 0 auto; padding: calc(26px + var(--safe-top)) max(22px, var(--safe-right)) calc(28px + var(--safe-bottom)); display: grid; grid-template-rows: auto 1fr auto; }
-        .colour-bars { display: flex; gap: 7px; height: 7px; }
-        .colour-bars span { flex: 1; border-radius: 999px; }
-        section { align-self: center; padding: 10vh 0; }
-        h1 { max-width: 12ch; margin: 24px 0 18px; font-size: clamp(2.7rem, 12vw, 5rem); line-height: .95; letter-spacing: -.06em; }
-        section > p:last-child { max-width: 40ch; color: var(--muted); font-size: 1.1rem; line-height: 1.6; }
-        .actions { display: flex; justify-content: flex-end; gap: 10px; }
-        .primary-button { min-width: 160px; }
-      `}</style>
     </main>
   );
 }

@@ -58,7 +58,7 @@ export function SessionSetup({ mode }: { mode: Mode }) {
   };
 
   return (
-    <main className="app-page setup-page">
+    <main className="app-page setup-page" style={{ "--mode": mode.colour } as React.CSSProperties}>
       <Link href="/" className="back-link">← Today</Link>
       <header>
         <span className="mode-line" style={{ background: mode.colour }} aria-hidden="true" />
@@ -107,21 +107,6 @@ export function SessionSetup({ mode }: { mode: Mode }) {
         </div>
         <button className="primary-button enter-button" disabled={!valid}>{buttonLabel}</button>
       </form>
-      <style jsx>{`
-        .back-link { display: inline-grid; place-items: center; min-height: 44px; color: var(--muted); font-weight: 680; }
-        header { margin-top: 24px; }
-        .mode-line { display: block; width: 56px; height: 7px; margin-bottom: 20px; border-radius: 999px; }
-        form { display: grid; gap: 24px; margin-top: 34px; }
-        fieldset { display: grid; gap: 12px; margin: 0; padding: 0; border: 0; }
-        legend { margin-bottom: 10px; font-weight: 700; font-size: .9rem; }
-        .custom-duration { display: grid; grid-template-columns: auto 100px; align-items: center; justify-content: start; gap: 12px; margin-top: 4px; color: var(--muted); }
-        .custom-duration input { min-height: 46px; width: 100px; padding: 0 10px; border: 1px solid var(--border); border-radius: 12px; background: white; }
-        .warning { margin: 2px 0 0; padding: 12px 14px; border-left: 4px solid ${mode.colour}; background: white; color: var(--muted); line-height: 1.45; }
-        .commitment { padding: 20px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-        .commitment p { margin: 0 0 10px; color: var(--muted); }
-        .commitment strong { font-size: 1.05rem; }
-        .enter-button { width: 100%; min-height: 58px; }
-      `}</style>
     </main>
   );
 }

@@ -73,24 +73,6 @@ export function TodayScreen() {
         <InstallGuide />
       </main>
       <BottomNav />
-      <style jsx>{`
-        .today-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; }
-        .account-link { min-width: 48px; min-height: 44px; display: grid; place-items: center; color: var(--muted); font-size: .82rem; font-weight: 700; }
-        .mode-grid { display: grid; gap: 11px; margin-top: 34px; }
-        .mode-card { position: relative; display: grid; grid-template-columns: 5px 1fr auto; gap: 16px; align-items: center; min-height: 132px; padding: 18px 18px 18px 16px; }
-        .mode-card:hover { border-color: #c8c8c4; transform: translateY(-1px); }
-        .mode-marker { align-self: stretch; width: 5px; border-radius: 8px; }
-        .mode-card-copy { display: grid; gap: 7px; }
-        .mode-card strong { font-size: 1.12rem; letter-spacing: .01em; text-transform: uppercase; }
-        .mode-card-copy > span { color: var(--muted); font-size: .91rem; line-height: 1.35; max-width: 46ch; }
-        .mode-card em { font-size: .76rem; font-style: normal; font-weight: 800; letter-spacing: .04em; }
-        .mode-arrow { color: var(--muted); font-size: 1.2rem; }
-        .today-summary { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 28px; padding: 18px 8px; }
-        .today-summary div { display: grid; gap: 5px; padding: 0 10px; text-align: center; }
-        .today-summary div + div { border-left: 1px solid var(--border); }
-        .today-summary strong { font-size: 1.35rem; }
-        .today-summary span { color: var(--muted); font-size: .72rem; line-height: 1.25; }
-      `}</style>
     </>
   );
 }

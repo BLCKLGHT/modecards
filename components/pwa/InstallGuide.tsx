@@ -19,11 +19,6 @@ export function InstallGuide() {
         <li>Tap Share.</li>
         <li>Tap Add to Home Screen.</li>
       </ol>
-      <style jsx>{`
-        .install { margin-top: 14px; padding: 16px 18px; }
-        summary { cursor: pointer; font-weight: 720; }
-        ol { margin: 14px 0 2px; padding-left: 22px; color: var(--muted); line-height: 1.7; }
-      `}</style>
     </details>
   );
 }
