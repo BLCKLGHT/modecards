@@ -50,6 +50,7 @@ export function ActiveSession({ id }: { id: string }) {
   const [sheet, setSheet] = useState<"stuck" | "park" | "end" | "complete" | null>(null);
   const [interventionResponse, setInterventionResponse] = useState("");
   const [parkedThought, setParkedThought] = useState("");
+  const [guideVisible, setGuideVisible] = useState(false);
   const completionTriggered = useRef(false);
 
   useEffect(() => {
@@ -99,6 +100,13 @@ export function ActiveSession({ id }: { id: string }) {
   const remaining = session?.planned_end_at ? remainingSeconds(session.planned_end_at, now) : null;
   const timerValue = remaining === null && session ? elapsedSeconds(session.started_at, now) : remaining ?? 0;
   const timerLabel = remaining === null ? "Elapsed" : "Remaining";
+  const toggleGuide = () => setGuideVisible((visible) => !visible);
+  const handleCardKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      toggleGuide();
+    }
+  };
 
   const closeStuck = useCallback((action: string) => {
     if (!session || !mode) return;
@@ -162,17 +170,59 @@ export function ActiveSession({ id }: { id: string }) {
         </div>
       </header>
 
-      <section className="commitment-block">
-        <p className="eyebrow">This is the job</p>
-        <h1>{session.title}</h1>
-        {session.completion_definition && <p className="definition"><span>Finished means</span>{session.completion_definition}</p>}
-        {session.required_decision && <p className="definition"><span>Decision required</span>{session.required_decision}</p>}
-        {session.smallest_next_action && <p className="next-action"><span>Next</span>{session.smallest_next_action}</p>}
-      </section>
+      <section className="mode-flip-shell">
+        <div
+          className={`mode-flip-card ${guideVisible ? "is-flipped" : ""}`}
+          role="button"
+          tabIndex={0}
+          aria-pressed={guideVisible}
+          aria-label={guideVisible ? "Hide mode guide and return to commitment" : "Show full mode guide"}
+          onClick={toggleGuide}
+          onKeyDown={handleCardKeyDown}
+        >
+          <div className="mode-flip-face mode-flip-front" aria-hidden={guideVisible}>
+            <section className="commitment-block">
+              <p className="eyebrow">This is the job</p>
+              <h1>{session.title}</h1>
+              {session.completion_definition && <p className="definition"><span>Finished means</span>{session.completion_definition}</p>}
+              {session.required_decision && <p className="definition"><span>Decision required</span>{session.required_decision}</p>}
+              {session.smallest_next_action && <p className="next-action"><span>Next</span>{session.smallest_next_action}</p>}
+            </section>
 
-      <section className="mode-command">
-        <h2>{mode.coreCommand}</h2>
-        <ul>{mode.shortRules.map((rule) => <li key={rule}>{rule}</li>)}</ul>
+            <section className="mode-command">
+              <h2>{mode.coreCommand}</h2>
+              <ul>{mode.shortRules.map((rule) => <li key={rule}>{rule}</li>)}</ul>
+            </section>
+            <span className="flip-hint">Tap card for the full mode guide <b aria-hidden="true">↻</b></span>
+          </div>
+
+          <div className="mode-flip-face mode-flip-back" aria-hidden={!guideVisible}>
+            <div className="guide-heading">
+              <p className="eyebrow">{mode.name} guide</p>
+              <h2>{mode.coreCommand}</h2>
+              <p>{mode.purpose}</p>
+            </div>
+            <div className="guide-grid">
+              <section>
+                <h3>Rules</h3>
+                <ul>{mode.shortRules.map((rule) => <li key={rule}>{rule}</li>)}</ul>
+              </section>
+              <section>
+                <h3>Allowed</h3>
+                <ul>{mode.allowed.map((item) => <li key={item}>{item}</li>)}</ul>
+              </section>
+              <section>
+                <h3>Not allowed</h3>
+                <ul>{mode.prohibited.map((item) => <li key={item}>{item}</li>)}</ul>
+              </section>
+              <section className="guide-reset">
+                <h3>If I drift</h3>
+                <ul>{mode.interventions.map((item) => <li key={item}>{item}</li>)}</ul>
+              </section>
+            </div>
+            <span className="flip-hint">Tap card to return <b aria-hidden="true">↻</b></span>
+          </div>
+        </div>
       </section>
 
       <section className="session-controls" aria-label="Session controls">
