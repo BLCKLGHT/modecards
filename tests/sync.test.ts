@@ -7,6 +7,15 @@ describe("offline-to-online synchronisation", () => {
   it("waits for connectivity and upserts stable local ids", () => {
     expect(syncSource).toContain("!navigator.onLine");
     expect(syncSource).toContain('.from("sessions").upsert');
-    expect(syncSource).toContain("other.updated_at > item.updated_at");
+    expect(syncSource).toContain("remoteItem.updated_at > localItem.updated_at");
+  });
+
+  it("downloads complete account history and restores every local collection", () => {
+    expect(syncSource).toContain('.from("sessions").select("*")');
+    expect(syncSource).toContain('.from("interventions").select("*")');
+    expect(syncSource).toContain('.from("parked_thoughts").select("*")');
+    expect(syncSource).toContain("replaceSessions(ownedSessions)");
+    expect(syncSource).toContain("replaceInterventions(ownedInterventions)");
+    expect(syncSource).toContain("replaceParkedThoughts(ownedThoughts)");
   });
 });

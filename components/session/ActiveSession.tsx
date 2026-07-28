@@ -119,7 +119,7 @@ export function ActiveSession({ id }: { id: string }) {
     }
     setInterventionResponse("");
     setSheet(null);
-    void syncLocalData();
+    void syncLocalData().catch(() => undefined);
   }, [interventionResponse, mode, session]);
 
   const park = (event: FormEvent) => {
@@ -133,7 +133,7 @@ export function ActiveSession({ id }: { id: string }) {
     });
     setParkedThought("");
     setSheet(null);
-    void syncLocalData();
+    void syncLocalData().catch(() => undefined);
   };
 
   if (session === undefined) return <main className="active-page" aria-busy="true" />;
@@ -271,7 +271,7 @@ function CompletionSheet({ session, onContinue }: { session: Session; onContinue
     };
     upsertSession(updated);
     updateInterventions((item) => item.session_id === session.id ? { ...item, session_completed: outcome === "completed" } : item);
-    void syncLocalData();
+    void syncLocalData().catch(() => undefined);
     router.replace("/history");
   };
 

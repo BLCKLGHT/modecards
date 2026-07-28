@@ -38,6 +38,7 @@ export const listInterventions = (sessionId?: string) => {
 };
 export const addIntervention = (intervention: Intervention) => write(KEYS.interventions, [intervention, ...parse<Intervention>(KEYS.interventions)]);
 export const updateInterventions = (update: (item: Intervention) => Intervention) => write(KEYS.interventions, parse<Intervention>(KEYS.interventions).map(update));
+export const replaceInterventions = (interventions: Intervention[]) => write(KEYS.interventions, interventions);
 
 export const listParkedThoughts = (sessionId?: string) => {
   const items = parse<ParkedThought>(KEYS.thoughts);
@@ -46,6 +47,7 @@ export const listParkedThoughts = (sessionId?: string) => {
 export const addParkedThought = (thought: ParkedThought) => write(KEYS.thoughts, [thought, ...parse<ParkedThought>(KEYS.thoughts)]);
 export const updateParkedThought = (id: string, patch: Partial<ParkedThought>) =>
   write(KEYS.thoughts, parse<ParkedThought>(KEYS.thoughts).map((item) => item.id === id ? { ...item, ...patch } : item));
+export const replaceParkedThoughts = (thoughts: ParkedThought[]) => write(KEYS.thoughts, thoughts);
 
 export const hasCompletedOnboarding = () => canUseStorage() && localStorage.getItem(KEYS.onboarding) === "done";
 export const completeOnboarding = () => { if (canUseStorage()) localStorage.setItem(KEYS.onboarding, "done"); };

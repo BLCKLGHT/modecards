@@ -53,7 +53,7 @@ export function SessionSetup({ mode }: { mode: Mode }) {
       updated_at: now.toISOString(),
     };
     upsertSession(session);
-    void syncLocalData();
+    void syncLocalData().catch(() => undefined);
     router.replace(`/session/${session.id}`);
   };
 
