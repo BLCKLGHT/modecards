@@ -83,6 +83,8 @@ The app launches in standalone portrait mode, respects iPhone safe areas, and re
 
 Active sessions are saved locally before navigation. Sessions, interventions, and parked thoughts remain usable offline. On reconnection, signed-in data is upserted to Supabase using the local UUID. If matching local and remote sessions differ, the record with the newest `updated_at` timestamp is preserved. Local session data is never silently deleted.
 
+Production deployments should provide the two `NEXT_PUBLIC_SUPABASE_*` values through their environment settings; credential values are never committed to the repository.
+
 ## Project map
 
 ```text
