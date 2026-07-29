@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 
 describe("offline-to-online synchronisation", () => {
   const syncSource = readFileSync("lib/supabase/sync.ts", "utf8");
+  const registerSource = readFileSync("components/pwa/PwaRegister.tsx", "utf8");
   it("waits for connectivity and upserts stable local ids", () => {
     expect(syncSource).toContain("!navigator.onLine");
     expect(syncSource).toContain('.from("sessions").upsert');
@@ -17,5 +18,12 @@ describe("offline-to-online synchronisation", () => {
     expect(syncSource).toContain("replaceSessions(ownedSessions)");
     expect(syncSource).toContain("replaceInterventions(ownedInterventions)");
     expect(syncSource).toContain("replaceParkedThoughts(ownedThoughts)");
+  });
+
+  it("automatically checks for cross-device updates while the app is open", () => {
+    expect(registerSource).toContain("AUTO_SYNC_INTERVAL_MS = 15_000");
+    expect(registerSource).toContain("window.setInterval(syncWhenVisible");
+    expect(registerSource).toContain('event === "INITIAL_SESSION"');
+    expect(registerSource).toContain('window.addEventListener("pageshow", sync)');
   });
 });

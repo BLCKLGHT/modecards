@@ -69,7 +69,10 @@ export default function AuthPage() {
         {!supabase ? (
           <div className="demo-note"><strong>Local-only mode</strong><span>Supabase environment variables are not configured. Every primary flow still works on this device.</span></div>
         ) : signedIn ? (
-          <div className="actions"><button className="primary-button" disabled={busy} onClick={() => void sync()}>Sync now</button><button className="secondary-button" disabled={busy} onClick={() => void signOut()}>Sign out</button></div>
+          <div className="signed-in-sync">
+            <div className="demo-note"><strong>Automatic sync is on</strong><span>Changes upload after each session and this device checks for updates every 15 seconds while Mode Cards is open.</span></div>
+            <div className="actions"><button className="primary-button" disabled={busy} onClick={() => void sync()}>Sync now</button><button className="secondary-button" disabled={busy} onClick={() => void signOut()}>Sign out</button></div>
+          </div>
         ) : (
           <div className="auth-options">
             <button className="google-button" type="button" disabled={busy} onClick={() => void signInWithGoogle()}>
