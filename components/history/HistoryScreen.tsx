@@ -72,6 +72,11 @@ export function HistoryScreen() {
                 <span className="row-time">
                   <strong>{session.actual_duration_seconds ? Math.round(session.actual_duration_seconds / 60) : 0}m</strong>
                   <span>of {session.planned_duration_seconds ? `${Math.round(session.planned_duration_seconds / 60)}m` : "open"}</span>
+                  {typeof session.focus_rating === "number" && (
+                    <span className="focus-rating" aria-label={`Focus rating ${session.focus_rating} out of 5`}>
+                      Focus {session.focus_rating}/5
+                    </span>
+                  )}
                 </span>
               </button>
             );
@@ -91,6 +96,7 @@ export function HistoryScreen() {
               <div><dt>Planned</dt><dd>{detail.planned_duration_seconds ? formatDuration(detail.planned_duration_seconds) : "Open-ended"}</dd></div>
               <div><dt>Actual</dt><dd>{formatDuration(detail.actual_duration_seconds ?? 0)}</dd></div>
               <div><dt>Outcome</dt><dd>{outcomeLabel(detail.outcome)}</dd></div>
+              {typeof detail.focus_rating === "number" && <div><dt>Focus</dt><dd>{detail.focus_rating}/5</dd></div>}
               {detail.completion_definition && <div><dt>Finished meant</dt><dd>{detail.completion_definition}</dd></div>}
               {detail.final_decision && <div><dt>Decision</dt><dd>{detail.final_decision}</dd></div>}
               {detail.next_action && <div><dt>Next action</dt><dd>{detail.next_action}</dd></div>}

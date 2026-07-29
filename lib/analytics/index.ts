@@ -21,6 +21,9 @@ export function sessionsInRange(sessions: Session[], range: RangeKey, now = new 
 
 export function calculateMetrics(sessions: Session[], interventions: Intervention[] = []) {
   const completed = sessions.filter(isCompleted).length;
+  const focusRatings = sessions.flatMap((session) =>
+    typeof session.focus_rating === "number" ? [session.focus_rating] : [],
+  );
   const withIntervention = sessions.filter((session) => interventions.some((item) => item.session_id === session.id));
   const recovered = withIntervention.filter(isCompleted).length;
   const strategist = sessions.filter((session) => session.mode_id === "strategist");
@@ -40,7 +43,29 @@ export function calculateMetrics(sessions: Session[], interventions: Interventio
     averageSeconds: sessions.length ? actual / sessions.length : 0,
     abandoned: sessions.filter((session) => session.outcome === "abandoned").length,
     interventions: interventions.filter((item) => sessions.some((session) => session.id === item.session_id)).length,
+    averageFocus: focusRatings.length
+      ? focusRatings.reduce((sum, rating) => sum + rating, 0) / focusRatings.length
+      : 0,
+    ratedSessions: focusRatings.length,
   };
+}
+
+export function focusByMode(sessions: Session[]) {
+  return MODES.map((mode) => {
+    const ratings = sessions.flatMap((session) =>
+      session.mode_id === mode.id && typeof session.focus_rating === "number"
+        ? [session.focus_rating]
+        : [],
+    );
+    return {
+      name: mode.name.replace(" Mode", ""),
+      colour: mode.colour,
+      rating: ratings.length
+        ? Number((ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length).toFixed(1))
+        : 0,
+      sessions: ratings.length,
+    };
+  });
 }
 
 export function modeUsage(sessions: Session[]) {

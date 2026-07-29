@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
+import { FormEvent, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { getMode } from "@/lib/modes";
 import { addIntervention, addParkedThought, getSession, newId, updateInterventions, upsertSession } from "@/lib/storage/local";
@@ -51,7 +51,10 @@ export function ActiveSession({ id }: { id: string }) {
   const [interventionResponse, setInterventionResponse] = useState("");
   const [parkedThought, setParkedThought] = useState("");
   const [guideVisible, setGuideVisible] = useState(false);
+  const [cardHeight, setCardHeight] = useState<number>();
   const completionTriggered = useRef(false);
+  const frontFaceRef = useRef<HTMLDivElement>(null);
+  const backFaceRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const found = getSession(id);
@@ -100,6 +103,24 @@ export function ActiveSession({ id }: { id: string }) {
   const remaining = session?.planned_end_at ? remainingSeconds(session.planned_end_at, now) : null;
   const timerValue = remaining === null && session ? elapsedSeconds(session.started_at, now) : remaining ?? 0;
   const timerLabel = remaining === null ? "Elapsed" : "Remaining";
+
+  useLayoutEffect(() => {
+    const face = guideVisible ? backFaceRef.current : frontFaceRef.current;
+    if (!face) return;
+    const measure = () => {
+      const nextHeight = face.offsetHeight;
+      setCardHeight((current) => current === nextHeight ? current : nextHeight);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(face);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [guideVisible, mode?.id, session?.id]);
+
   const toggleGuide = () => setGuideVisible((visible) => !visible);
   const handleCardKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
     if (event.key === "Enter" || event.key === " ") {
@@ -179,8 +200,9 @@ export function ActiveSession({ id }: { id: string }) {
           aria-label={guideVisible ? "Hide mode guide and return to commitment" : "Show full mode guide"}
           onClick={toggleGuide}
           onKeyDown={handleCardKeyDown}
+          style={{ height: cardHeight ? `${cardHeight}px` : undefined }}
         >
-          <div className="mode-flip-face mode-flip-front" aria-hidden={guideVisible}>
+          <div ref={frontFaceRef} className="mode-flip-face mode-flip-front" aria-hidden={guideVisible}>
             <section className="commitment-block">
               <p className="eyebrow">This is the job</p>
               <h1>{session.title}</h1>
@@ -196,7 +218,7 @@ export function ActiveSession({ id }: { id: string }) {
             <span className="flip-hint">Tap card for the full mode guide <b aria-hidden="true">↻</b></span>
           </div>
 
-          <div className="mode-flip-face mode-flip-back" aria-hidden={!guideVisible}>
+          <div ref={backFaceRef} className="mode-flip-face mode-flip-back" aria-hidden={!guideVisible}>
             <div className="guide-heading">
               <p className="eyebrow">{mode.name} guide</p>
               <h2>{mode.coreCommand}</h2>
@@ -351,15 +373,29 @@ function CompletionSheet({ session, onContinue }: { session: Session; onContinue
             <div className="field"><label htmlFor="strategist-next">Next action</label><input id="strategist-next" value={nextAction} onChange={(event) => setNextAction(event.target.value)} required /></div>
           </>
         )}
+        <fieldset className="focus-rating-field">
+          <legend>How focused were you?</legend>
+          <div className="focus-row">
+            {[1,2,3,4,5].map((value) => (
+              <button
+                type="button"
+                key={value}
+                className="chip"
+                aria-label={`${value} out of 5`}
+                aria-pressed={focus === value}
+                onClick={() => setFocus(value)}
+              >
+                {value}
+              </button>
+            ))}
+          </div>
+          <p>Optional · 1 distracted, 5 fully focused</p>
+        </fieldset>
         <details>
           <summary>Add optional detail</summary>
           <div className="optional">
             <div className="field"><label htmlFor="note">One-sentence note</label><input id="note" maxLength={240} value={note} onChange={(event) => setNote(event.target.value)} /></div>
             {session.mode_id !== "strategist" && <div className="field"><label htmlFor="next-action">Next physical step</label><input id="next-action" maxLength={200} value={nextAction} onChange={(event) => setNextAction(event.target.value)} /></div>}
-            <fieldset>
-              <legend>Focus rating</legend>
-              <div className="focus-row">{[1,2,3,4,5].map((value) => <button type="button" key={value} className="chip" aria-pressed={focus === value} onClick={() => setFocus(value)}>{value}</button>)}</div>
-            </fieldset>
           </div>
         </details>
         <div className="completion-actions">

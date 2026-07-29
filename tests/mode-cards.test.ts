@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { addIntervention, addParkedThought, getActiveSession, getSession, listInterventions, listParkedThoughts, newId, upsertSession } from "@/lib/storage/local";
-import { calculateMetrics } from "@/lib/analytics";
+import { calculateMetrics, focusByMode } from "@/lib/analytics";
 import { elapsedSeconds, remainingSeconds } from "@/lib/sessions/timer";
 import type { Session } from "@/types";
 
@@ -59,5 +59,17 @@ describe("analytics", () => {
     expect(metrics.recoveryRate).toBe(1);
     expect(metrics.switchingRate).toBeCloseTo(1 / 3);
     expect(metrics.decisionClosureRate).toBe(1);
+  });
+
+  it("calculates focus ratings overall and by mode", () => {
+    const focused = makeSession({ id: newId(), status: "completed", focus_rating: 5 });
+    const distracted = makeSession({ id: newId(), status: "completed", focus_rating: 3 });
+    const unrated = makeSession({ id: newId(), mode_id: "creator", status: "completed" });
+    const metrics = calculateMetrics([focused, distracted, unrated]);
+    const builder = focusByMode([focused, distracted, unrated]).find((item) => item.name === "Builder");
+
+    expect(metrics.averageFocus).toBe(4);
+    expect(metrics.ratedSessions).toBe(2);
+    expect(builder).toMatchObject({ rating: 4, sessions: 2 });
   });
 });

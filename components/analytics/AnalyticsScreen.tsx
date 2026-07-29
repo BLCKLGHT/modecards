@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { BottomNav } from "@/components/navigation/BottomNav";
-import { calculateMetrics, completionByDay, completionByHour, integrityTrend, modeUsage, sessionsInRange, type RangeKey } from "@/lib/analytics";
+import { calculateMetrics, completionByDay, completionByHour, focusByMode, integrityTrend, modeUsage, sessionsInRange, type RangeKey } from "@/lib/analytics";
 import { getMode } from "@/lib/modes";
 import { listInterventions, listSessions, subscribeToStore } from "@/lib/storage/local";
 import type { Intervention, Session } from "@/types";
@@ -28,6 +28,7 @@ export function AnalyticsScreen() {
   const usage = modeUsage(filtered);
   const dayData = completionByDay(filtered);
   const hourData = completionByHour(filtered);
+  const focusData = focusByMode(filtered).filter((item) => item.sessions > 0);
   const trend = integrityTrend(sessions);
   const used = [...usage].sort((a, b) => b.sessions - a.sessions)[0];
   const insight = filtered.length >= 5 && used?.sessions
@@ -51,6 +52,8 @@ export function AnalyticsScreen() {
           <Metric label="Actual time" value={minutes(metrics.actualSeconds)} />
           <Metric label="Average session" value={minutes(metrics.averageSeconds)} />
           <Metric label="Abandoned" value={String(metrics.abandoned)} />
+          <Metric label="Average focus" value={metrics.ratedSessions ? `${metrics.averageFocus.toFixed(1)}/5` : "—"} />
+          <Metric label="Sessions rated" value={String(metrics.ratedSessions)} />
         </section>
 
         <section className="integrity-grid" aria-label="Integrity rates">
@@ -108,6 +111,21 @@ export function AnalyticsScreen() {
                 </LineChart>
               </ResponsiveContainer>
             </ChartCard>
+            {focusData.length > 0 && (
+              <ChartCard title="Average focus by mode">
+                <ResponsiveContainer width="100%" height={240}>
+                  <BarChart data={focusData} layout="vertical" margin={{ left: 8, right: 18 }}>
+                    <CartesianGrid stroke="#E4E4E1" horizontal={false} />
+                    <XAxis type="number" domain={[0, 5]} tickCount={6} tickLine={false} axisLine={false} />
+                    <YAxis dataKey="name" type="category" width={72} tickLine={false} axisLine={false} />
+                    <Tooltip cursor={{ fill: "#F7F7F5" }} formatter={(value) => [`${value}/5`, "Focus"]} />
+                    <Bar dataKey="rating" radius={[0, 5, 5, 0]}>
+                      {focusData.map((entry) => <Cell key={entry.name} fill={entry.colour} />)}
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              </ChartCard>
+            )}
           </section>
         )}
 

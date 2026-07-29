@@ -21,4 +21,12 @@ describe("active mode card flip", () => {
     expect(source).toContain("mode.prohibited");
     expect(source).toContain("mode.interventions");
   });
+
+  it("measures each face so the card expands and contracts when flipped", () => {
+    expect(source).toContain("useLayoutEffect");
+    expect(source).toContain("frontFaceRef");
+    expect(source).toContain("backFaceRef");
+    expect(source).toContain("new ResizeObserver(measure)");
+    expect(source).toContain("height: cardHeight");
+  });
 });
