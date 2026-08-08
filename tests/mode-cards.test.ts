@@ -3,6 +3,7 @@ import { addIntervention, addParkedThought, getActiveSession, getSession, listIn
 import { calculateMetrics, focusByMode } from "@/lib/analytics";
 import { elapsedSeconds, remainingSeconds } from "@/lib/sessions/timer";
 import type { Session } from "@/types";
+import { readFileSync } from "node:fs";
 
 const makeSession = (patch: Partial<Session> = {}): Session => ({
   id: patch.id ?? newId(),
@@ -71,5 +72,24 @@ describe("analytics", () => {
     expect(metrics.averageFocus).toBe(4);
     expect(metrics.ratedSessions).toBe(2);
     expect(builder).toMatchObject({ rating: 4, sessions: 2 });
+  });
+});
+
+describe("parked ideas collection", () => {
+  const ideasSource = readFileSync("components/ideas/IdeasScreen.tsx", "utf8");
+  const navSource = readFileSync("components/navigation/BottomNav.tsx", "utf8");
+
+  it("makes every parked idea accessible from the main navigation", () => {
+    expect(navSource).toContain('{ href: "/ideas", label: "Ideas" }');
+    expect(ideasSource).toContain("listParkedThoughts()");
+    expect(ideasSource).toContain("Ideas you park during a session will collect here.");
+  });
+
+  it("supports searching, copying, archiving and restoring ideas", () => {
+    expect(ideasSource).toContain('type="search"');
+    expect(ideasSource).toContain("navigator.clipboard.writeText");
+    expect(ideasSource).toContain("dismissed_at: new Date().toISOString()");
+    expect(ideasSource).toContain("dismissed_at: null");
+    expect(ideasSource).toContain("syncLocalData()");
   });
 });
